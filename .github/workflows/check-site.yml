@@ -17,6 +17,8 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Check the shared header, footer, tab bar and Pull up sheet are up to date (fix with python3 tools/build.py)
+        run: python3 tools/build.py --check
       - name: Check links, alt text, page titles, copy and asset sizes
         run: python3 tools/check.py
 

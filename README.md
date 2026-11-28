@@ -54,6 +54,8 @@ That's where each story's slides, captions and photos are listed.
 | `assets/blog/` | Blog card thumbnails (`postN.jpg`) and the photo at the top of each post (`posts/`) |
 | `assets/sym/`, `assets/brand/` | Campus symbols, A2F tree icon |
 | `assets/fonts/` | Glacial Indifference (brand font, self-hosted) |
+| `partials/` | The header, footer, mobile tab bar and Pull up sheet, written once. After editing one, run `python3 tools/build.py` to copy it into every page |
+| `tools/build.py` | Writes the `partials/` into every page (`--check` only reports; CI runs it) |
 | `tools/check.py` | The site check that also runs on every pull request |
 | `tests/` | Automated tests: every page in a real browser at phone and desktop size, plus the interactive features |
 
@@ -75,7 +77,7 @@ Every pull request runs two jobs on GitHub ("Check site"):
   - stories open, move with arrow keys and taps, close with Esc, and don't auto-advance with "reduce motion" on
   - the Pull up sheet opens, switches UNC / NC State and closes; "Add to my calendar" downloads a weekly Sunday event
   - reels, the swipe deck, the DM questions, profile tabs and the photo lightbox work
-  - header and footer are the same on every page, no photo is on two pages, redirects and sitemap are consistent
+  - header, footer, tab bar and Pull up sheet are the same on every page, no photo is on two pages, redirects and sitemap are consistent
   - `tools/check.py` itself catches each kind of problem
 
 If a test fails, the PR shows a red ✗ with the reason. Fix the page (not the test) unless the change was intentional.

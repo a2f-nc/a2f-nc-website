@@ -10,13 +10,17 @@ Contributors are church volunteers, often non-developers, so explain changes in 
   No build step, no dependencies, no npm. Edit the pages directly. (The one script, `tools/new_post.py`, only writes new blog posts; see below.)
 - All styles are in `assets/c2.css`; all behavior (story player, reels, swipe deck, Pull up sheet,
   tabs, lightbox, .ics download) is in `assets/c2.js`. Story slides are data in `window.STORIES` at the bottom of each page.
-- The header, footer, mobile tab bar and Pull up sheet are repeated in every page. If you change one, change it in all pages.
+- The header, footer, mobile tab bar and Pull up sheet are written once, in `partials/` (`header.html`, `footer.html`, `tabbar.html`, `sheet.html`).
+  Each page holds a generated copy between `<!-- shared:NAME -->` markers. To change one, edit the partial and run `python3 tools/build.py`
+  (never edit between the markers in a page: the next build overwrites it). CI runs `python3 tools/build.py --check` and fails if a page is out of date.
+  The script rewrites links for blog posts (`../`), `404.html` (absolute paths) and the home page (`#dms`), and marks the current page with `aria-current`.
+  New pages need all four marker pairs (copy them from another page).
 - `404.html` uses absolute paths (`/assets/...`, `/unc`) because it can be served at any URL. Keep it that way.
 - Each page's `<head>` ends with a `<!-- seo -->` block: canonical URL, Open Graph / Twitter tags (1200x630 images in `assets/og/`, `blog-<slug>.jpg` for blog posts),
   Vercel Analytics and Speed Insights scripts, and on the home page JSON-LD structured data. New pages need one, plus an
   entry in `sitemap.xml`. The live domain is `https://nc.acts2fellowship.org` (`SITE` in `tools/check.py`).
 - Preview: `python3 -m http.server 8000` and open http://localhost:8000.
-- Check: `python3 tools/check.py` (links, alt text, titles and descriptions, banned copy, asset sizes, unused assets). CI runs it on every PR.
+- Check: `python3 tools/build.py --check` (shared parts up to date) and `python3 tools/check.py` (links, alt text, titles and descriptions, banned copy, asset sizes, unused assets). CI runs it on every PR.
 - Hosting: Vercel serves the repo root as static files. `vercel.json` turns on clean URLs (`/unc`), redirects the
   old Squarespace paths, and caches assets for a week. Pull requests get preview deployments, and `main` is production.
 
