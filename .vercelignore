@@ -6,3 +6,4 @@ tests
 .github
 requirements-dev.txt
 pytest.ini
+partials
