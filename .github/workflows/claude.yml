@@ -115,7 +115,7 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "involved=$involved" >> "$GITHUB_OUTPUT"
           echo "Open Claude PR branch: ${branch:-none}; Claude involved: $involved"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         if: steps.find.outputs.involved == 'true'
         with:
           # The exact commit found above, not the branch name, so nothing pushed in between can sneak in.
